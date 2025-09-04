@@ -31,3 +31,11 @@ Este proyecto está publicado con **GitHub Pages** y es totalmente gratuito, sin
 1. Clona el repositorio:
    ```bash
    git clone https://github.com/tu-usuario/dsconsulting.github.io.git
+
+---
+
+🔮 **Mago-consejo**:  
+- Guarda este archivo en la raíz de tu repositorio con el nombre exacto: `README.md`.  
+- GitHub lo mostrará automáticamente como presentación de tu proyecto.  
+
+¿Quieres que te lo prepare en versión **más corta y minimalista**, o prefieres el estilo **completo y corporativo** como el que te dejé arriba?
