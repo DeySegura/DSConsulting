@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DS Consulting — Investigación Académica, Tesis y Protocolos</title>
+  <meta name="description" content="Consultoría académica especializada en investigación, tesis y protocolos. Acompañamiento metodológico, corrección de estilo y formato APA, diseño de instrumentos y análisis de datos." />
+  <meta name="author" content="DS Consulting" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="DS Consulting — Investigación Académica, Tesis y Protocolos" />
+  <meta property="og:description" content="Acompañamiento metodológico y consultoría académica con rigor científico." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dsconsulting.github.io/" />
+  <meta property="og:image" content="https://dummyimage.com/1200x630/0f172a/ffffff&text=DS+Consulting" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0b1220;          /* fondo principal, azul muy oscuro */
+      --card: #111827;        /* gris azulado para tarjetas */
+      --muted: #9ca3af;       /* gris claro para texto secundario */
+      --text: #e5e7eb;        /* texto principal */
+      --brand: #2563eb;       /* azul acento */
+      --brand-2: #22d3ee;     /* cian acento secundario */
+      --ok: #10b981;          /* verde */
+      --warn: #f59e0b;        /* ámbar */
+      --radius: 18px;         /* esquinas */
+      --shadow: 0 10px 30px rgba(2,6,23,.35);
+    }
+    *{box-sizing: border-box}
+    html{scroll-behavior: smooth}
+    body{margin:0;font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji"; background: linear-gradient(180deg, #0b1220 0%, #0b1220 30%, #0c1427 100%); color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* Contenedor */
+    .wrap{width:min(1100px, 92vw);margin-inline:auto}
+
+    /* Navbar */
+    .nav{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.7);backdrop-filter: blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo-mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;box-shadow:var(--shadow)}
+    .logo-mark span{font-weight:800;color:#0b1220}
+    .logo h1{font-size:18px;margin:0;font-weight:700}
+    .nav a{opacity:.9}
+    .menu{display:flex;align-items:center;gap:18px}
+    .cta{padding:10px 14px;border-radius:999px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#061019;font-weight:700;box-shadow:var(--shadow)}
+
+    /* Hero */
+    .hero{padding:84px 0 48px;border-bottom:1px solid rgba(255,255,255,.06)}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(37,99,235,.12);color:#bfdbfe;border:1px solid rgba(37,99,235,.35);padding:6px 10px;border-radius:999px;font-weight:600;font-size:13px}
+    .title{font-size:clamp(28px,4vw,44px);line-height:1.1;margin:14px 0 10px}
+    .subtitle{color:var(--muted);font-size:clamp(16px,2vw,18px)}
+    .hero-cta{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:#0e1628}
+    .btn--primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#061019;border-color:transparent;font-weight:700}
+
+    .card{background:linear-gradient(180deg,#101827, #0f1a2b);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+    /* Secciones */
+    section{padding:64px 0}
+    .sec-title{font-size:28px;margin:0 0 8px}
+    .sec-sub{color:var(--muted);margin:0 0 28px}
+
+    /* Servicios */
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service{padding:20px;transition:transform .2s ease, border-color .2s ease}
+    .service:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.35)}
+    .service h3{margin:8px 0 6px}
+    .pill{display:inline-flex;gap:8px;align-items:center;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.1);color:var(--muted);font-size:12px}
+
+    /* Metodología */
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .step{padding:18px}
+    .step-num{width:34px;height:34px;border-radius:10px;background:rgba(34,211,238,.15);display:grid;place-items:center;font-weight:800;color:#a5f3fc}
+
+    /* Testimonios */
+    .testis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .testi{padding:20px}
+    .testi p{color:#d1d5db}
+
+    /* Sobre mí */
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+
+    /* Contacto */
+    .contact{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+    form{display:grid;gap:12px}
+    input, textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0e1628;color:var(--text)}
+    textarea{min-height:120px;resize:vertical}
+
+    /* Footer */
+    footer{padding:28px 0;border-top:1px solid rgba(255,255,255,.06);color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr}
+      .services{grid-template-columns:1fr}
+      .steps{grid-template-columns:1fr 1fr}
+      .testis{grid-template-columns:1fr}
+      .about{grid-template-columns:1fr}
+      .contact{grid-template-columns:1fr}
+      .menu{display:none}
+    }
+
+    /* Animación en scroll */
+    [data-animate]{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease}
+    [data-animate].in{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="nav" aria-label="Principal">
+    <div class="wrap nav-inner">
+      <a class="logo" href="#inicio">
+        <div class="logo-mark" aria-hidden="true"><span>DS</span></div>
+        <h1>DS Consulting</h1>
+      </a>
+      <div class="menu" role="menubar">
+        <a role="menuitem" href="#servicios">Servicios</a>
+        <a role="menuitem" href="#metodologia">Metodología</a>
+        <a role="menuitem" href="#testimonios">Testimonios</a>
+        <a role="menuitem" href="#sobre-mi">Sobre mí</a>
+        <a role="menuitem" href="#contacto" class="cta">Agendar asesoría</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header id="inicio" class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Investigación • Tesis • Protocolos</span>
+        <h2 class="title">Consultoría académica con <span style="background:linear-gradient(135deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent">rigurosidad</span> y resultados.</h2>
+        <p class="subtitle">Acompañamiento experto en metodología (Sampieri, Creswell), diseño de instrumentos, análisis de datos, formato APA y dirección de tesis. Ética y confidencialidad garantizadas.</p>
+        <div class="hero-cta">
+          <a class="btn btn--primary" href="#contacto" aria-label="Ir a contacto">Solicitar diagnóstico gratuito</a>
+          <a class="btn" href="#servicios">Ver servicios</a>
+        </div>
+        <div style="margin-top:18px;color:var(--muted);font-size:14px">Tiempo estimado de respuesta: &lt; 24 h</div>
+      </div>
+      <div>
+        <div class="card" style="padding:22px">
+          <h3 style="margin:0 0 12px">¿Qué resolvemos?</h3>
+          <ul style="margin:0;padding-left:18px;color:#d1d5db;line-height:1.6">
+            <li>Definición clara del problema, objetivos e hipótesis</li>
+            <li>Matriz de congruencia y marco metodológico sólido</li>
+            <li>Instrumentos válidos (Delphi, encuestas, entrevistas)</li>
+            <li>Análisis de datos (Excel, SPSS/PSPP, Power BI)</li>
+            <li>Corrección de estilo y normas APA (7ª edición)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Servicios -->
+  <section id="servicios">
+    <div class="wrap" data-animate>
+      <h2 class="sec-title">Servicios</h2>
+      <p class="sec-sub">Paquetes flexibles para necesidades específicas o acompañamiento integral de principio a fin.</p>
+      <div class="services">
+        <article class="card service" aria-label="Dirección de tesis y tesinas">
+          <div class="pill">Dirección • Posgrados</div>
+          <h3>Dirección de tesis y tesinas</h3>
+          <p>Asesoría personalizada por etapas: planteamiento, marco teórico, metodología, resultados y discusión. Revisión continua hasta la defensa.</p>
+        </article>
+        <article class="card service" aria-label="Protocolos de investigación">
+          <div class="pill">Diseño • Validez</div>
+          <h3>Protocolos de investigación</h3>
+          <p>Construcción de objetivos, hipótesis y variables operacionales. Matriz de congruencia y cronograma con criterios de calidad.</p>
+        </article>
+        <article class="card service" aria-label="Instrumentos e indicadores">
+          <div class="pill">Encuestas • Delphi</div>
+          <h3>Instrumentos e indicadores</h3>
+          <p>Diseño y validación de guías, cuestionarios y rúbricas. Pilotaje, alfa de Cronbach y mejoras iterativas.</p>
+        </article>
+        <article class="card service" aria-label="Análisis de datos">
+          <div class="pill">Excel • PSPP/SPSS • BI</div>
+          <h3>Análisis de datos</h3>
+          <p>Estadística descriptiva e inferencial, visualización de resultados y tableros ejecutivos. Interpretación para toma de decisiones.</p>
+        </article>
+        <article class="card service" aria-label="Normas APA y redacción científica">
+          <div class="pill">APA 7ª • Estilo</div>
+          <h3>Normas APA y redacción científica</h3>
+          <p>Normalización de citas y referencias, figuras y tablas. Corrección de estilo y coherencia argumental.</p>
+        </article>
+        <article class="card service" aria-label="Mentoría exprés">
+          <div class="pill">48 h • Prioridad</div>
+          <h3>Mentoría exprés</h3>
+          <p>Sesión intensiva para destrabar avances, resolver bloqueos o preparar entregables urgentes.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metodología -->
+  <section id="metodologia">
+    <div class="wrap" data-animate>
+      <h2 class="sec-title">Metodología de trabajo</h2>
+      <p class="sec-sub">Proceso claro, medible y ético para asegurar calidad académica.</p>
+      <div class="steps">
+        <div class="card step">
+          <div class="step-num">1</div>
+          <h3>Diagnóstico</h3>
+          <p>Revisión de avances, requisitos institucionales y rubrica. Definimos alcance y entregables.</p>
+        </div>
+        <div class="card step">
+          <div class="step-num">2</div>
+          <h3>Plan de trabajo</h3>
+          <p>Cronograma con hitos, matriz de congruencia y criterios de aceptación por etapa.</p>
+        </div>
+        <div class="card step">
+          <div class="step-num">3</div>
+          <h3>Desarrollo</h3>
+          <p>Iteraciones con revisión metodológica, validación de instrumentos y análisis de datos.</p>
+        </div>
+        <div class="card step">
+          <div class="step-num">4</div>
+          <h3>Cierre</h3>
+          <p>Corrección de estilo, normalización APA y preparación a defensa (presentación y speech).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonios (placeholder) -->
+  <section id="testimonios">
+    <div class="wrap" data-animate>
+      <h2 class="sec-title">Testimonios</h2>
+      <p class="sec-sub">Lo que dicen nuestros asesorados.</p>
+      <div class="testis">
+        <article class="card testi">
+          <p>“Gracias a DS Consulting terminé mi protocolo a tiempo y con observaciones mínimas de la mesa.”</p>
+          <div style="color:var(--muted)">— Estudiante de Maestría</div>
+        </article>
+        <article class="card testi">
+          <p>“La claridad metodológica y la matriz de congruencia nos ahorraron semanas de retrabajo.”</p>
+          <div style="color:var(--muted)">— Doctorante</div>
+        </article>
+        <article class="card testi">
+          <p>“Excelente acompañamiento en análisis de datos y normalización APA.”</p>
+          <div style="color:var(--muted)">— Coordinación Académica</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre mí -->
+  <section id="sobre-mi">
+    <div class="wrap about" data-animate>
+      <div>
+        <h2 class="sec-title">Sobre mí</h2>
+        <p class="sec-sub">Dirección de tesis, investigación aplicada y formación universitaria.</p>
+        <p>Doctora con experiencia en dirección de tesis y protocolos en distintas instituciones. Trabajo con estándares metodológicos reconocidos (Hernández-Sampieri, Creswell & Plano Clark), garantizando ética, confidencialidad y calidad en cada entregable.</p>
+        <ul style="line-height:1.8;color:#d1d5db">
+          <li>Diseño de instrumentos y validación (Delphi, pilotaje, α de Cronbach)</li>
+          <li>Análisis de datos (Excel/PSPP-SPSS/Power BI)</li>
+          <li>Normalización APA 7ª y redacción científica</li>
+        </ul>
+      </div>
+      <div class="card" style="padding:22px">
+        <h3 style="margin-top:0">Diferenciadores</h3>
+        <ul style="line-height:1.8;color:#d1d5db">
+          <li>Acompañamiento personalizado y por resultados</li>
+          <li>Rúbricas e instrumentos alineados a reglamentos institucionales</li>
+          <li>Entregables claros por etapa y cronograma con hitos</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto">
+    <div class="wrap contact" data-animate>
+      <div>
+        <h2 class="sec-title">Contacto</h2>
+        <p class="sec-sub">Agenda una asesoría inicial sin costo.</p>
+        <!--
+          Opción A (GitHub Pages): usa mailto o WhatsApp.
+          Reemplaza los placeholders por tus datos reales.
+        -->
+        <div class="card" style="padding:20px;margin-bottom:14px">
+          <p style="margin:0 0 8px">Preferencias rápidas</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <a class="btn" href="mailto:contacto@dsconsulting.mx?subject=Asesor%C3%ADa%20DS%20Consulting&body=Hola%2C%20me%20gustar%C3%ADa%20agendar%20un%20diagn%C3%B3stico%3A%20%0AProyecto%3A%20%0ANecesidad%3A%20%0APlazo%3A%20" aria-label="Enviar correo">📧 Enviar correo</a>
+            <a class="btn" href="https://wa.me/5210000000000?text=Hola%2C%20quisiera%20una%20asesor%C3%ADa%20para%20mi%20tesis%2Fprotocolo" target="_blank" rel="noreferrer">💬 WhatsApp</a>
+          </div>
+        </div>
+
+        <!--
+          Opción B (Netlify): descomenta este formulario y despliega en Netlify.
+          data-netlify permite capturar envíos sin backend.
+        -->
+        <!--
+        <form name="contacto" method="POST" data-netlify="true" class="card" style="padding:20px">
+          <input type="hidden" name="form-name" value="contacto" />
+          <label>
+            Nombre completo
+            <input name="nombre" required />
+          </label>
+          <label>
+            Correo electrónico
+            <input type="email" name="email" required />
+          </label>
+          <label>
+            Servicio de interés
+            <input name="servicio" placeholder="Tesis, protocolo, APA, análisis de datos…" />
+          </label>
+          <label>
+            Mensaje
+            <textarea name="mensaje" placeholder="Cuéntame de tu proyecto"></textarea>
+          </label>
+          <button class="btn btn--primary" type="submit">Enviar</button>
+        </form>
+        -->
+      </div>
+      <aside class="card" style="padding:20px">
+        <h3 style="margin-top:0">Información</h3>
+        <ul style="list-style:none;padding:0;margin:0;line-height:1.9;color:#d1d5db">
+          <li>📍 México (atención online LATAM/España)</li>
+          <li>🕘 L–V 9:00–18:00 (CDMX)</li>
+          <li>✉️ contacto@dsconsulting.mx</li>
+          <li>🔒 Ética y confidencialidad</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <div>© <span id="year"></span> DS Consulting. Todos los derechos reservados.</div>
+      <div style="display:flex;gap:14px">
+        <a href="#inicio">Inicio</a>
+        <span aria-hidden="true">·</span>
+        <a href="#servicios">Servicios</a>
+        <span aria-hidden="true">·</span>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "DS Consulting",
+    "description": "Consultoría académica en investigación, tesis y protocolos.",
+    "areaServed": ["MX","ES","LATAM"],
+    "url": "https://dsconsulting.github.io/",
+    "email": "contacto@dsconsulting.mx",
+    "sameAs": [],
+    "serviceType": [
+      "Dirección de tesis",
+      "Protocolos de investigación",
+      "Diseño de instrumentos",
+      "Análisis de datos",
+      "Normas APA"
+    ]
+  }
+  </script>
+
+  <script>
+    // Año dinámico y animación en scroll
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const els = document.querySelectorAll('[data-animate]');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+    }, {threshold: .12});
+    els.forEach(el=> io.observe(el));
+  </script>
+</body>
+</html>
